@@ -22,12 +22,15 @@ import {
 import {
   AddEmployeeForm,
   AddFrontdeskForm,
+  AddVisitorForm,
   CheckinForm,
   CheckoutForm,
   CreatePassForm,
 } from "./components/forms";
 import EPass from "./components/EPass";
 import ShowPass from "./pages/ShowPass";
+import Appointments from "./pages/dashboard/Appointments";
+import CreateAppointmentForm from "./components/forms/CreateAppointmentForm";
 
 const App = () => {
   const { user, isLoading } = useAuthContext();
@@ -82,11 +85,14 @@ const App = () => {
           <Route path="home" element={<Home />} />
           <Route path="passes" element={<Passes />} />
           <Route path="passes/create" element={<CreatePassForm />} />
+          <Route path="appointments" element={<Appointments />} />
+          <Route path="appointments/create" element={<CreateAppointmentForm />} />
           <Route path="employees" element={<Employees />} />
           <Route path="employees/create" element={<AddEmployeeForm />} />
           <Route path="frontdesk" element={<Frontdesk />} />
           <Route path="frontdesk/create" element={<AddFrontdeskForm />} />
           <Route path="visitors" element={<Visitors />} />
+          <Route path="visitors/create" element={<AddVisitorForm />} />
 
           <Route path="checkin" element={<CheckinForm />} />
           <Route path="checkout" element={<CheckoutForm />} />

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import useAuthContext from "../../hooks/useAuthContext";
 import { format } from "date-fns";
+import { CSVLink } from "react-csv";
 
 const Employees = () => {
   const [users, setUsers] = useState(null);
@@ -31,12 +32,23 @@ const Employees = () => {
     <>
       <div className="flex gap-5 justify-between">
         <h1 className="text-3xl font-bold">Employees</h1>
-        <Link
-          to="create"
-          className="bg-zinc-700 text-white text-sm font-semibold px-5 py-3 rounded-lg cursor-pointer active:scale-95 duration-150 shadow-md"
-        >
-          Add New
-        </Link>
+        <div className="flex items-center justify-end gap-5">
+          {users && (
+            <CSVLink
+              className="bg-zinc-500 px-3 py-2 rounded-sm shadow text-white text-sm font-medium"
+              data={users}
+              filename="users.csv"
+            >
+              Export as CSV
+            </CSVLink>
+          )}
+          <Link
+            to="create"
+            className="bg-zinc-700 text-white text-sm font-semibold px-5 py-3 rounded-lg cursor-pointer active:scale-95 duration-150 shadow-md"
+          >
+            Add New
+          </Link>
+        </div>
       </div>
       <div className="my-10">
         {isLoading && <p>Loading...</p>}

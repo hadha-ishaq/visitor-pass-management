@@ -40,6 +40,14 @@ const DashboardLayout = () => {
                 Passes
               </NavLink>
               <NavLink
+                to="appointments"
+                className={({ isActive }) =>
+                  `${isActive ? "bg-zinc-500 text-white" : "text-zinc-600 hover:bg-zinc-200"} font-medium text-lg px-5 py-3 rounded-sm duration-150 active:scale-97`
+                }
+              >
+                Appointments
+              </NavLink>
+              <NavLink
                 to="employees"
                 className={({ isActive }) =>
                   `${isActive ? "bg-zinc-500 text-white" : "text-zinc-600 hover:bg-zinc-200"} font-medium text-lg px-5 py-3 rounded-sm duration-150 active:scale-97`
@@ -55,14 +63,14 @@ const DashboardLayout = () => {
               >
                 Frontdesk
               </NavLink>
-              {/* <NavLink
+              <NavLink
                 to="visitors"
                 className={({ isActive }) =>
                   `${isActive ? "bg-zinc-500 text-white" : "text-zinc-600 hover:bg-zinc-200"} font-medium text-lg px-5 py-3 rounded-sm duration-150 active:scale-97`
                 }
               >
                 Visitors
-              </NavLink> */}
+              </NavLink>
             </>
           )}
           {role === "employee" && (
@@ -74,6 +82,14 @@ const DashboardLayout = () => {
                 }
               >
                 Passes
+              </NavLink>
+              <NavLink
+                to="appointments"
+                className={({ isActive }) =>
+                  `${isActive ? "bg-zinc-500 text-white" : "text-zinc-600 hover:bg-zinc-200"} font-medium text-lg px-5 py-3 rounded-sm duration-150 active:scale-97`
+                }
+              >
+                Appointments
               </NavLink>
             </>
           )}

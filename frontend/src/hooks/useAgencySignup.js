@@ -17,21 +17,21 @@ const useAgencySignup = () => {
     try {
       setIsLoading(true);
 
-      const res = await fetch("/api/agencies", {
+      const resp = await fetch("/api/agencies", {
         method: "POST",
         body: JSON.stringify({ name: agencyName, email, password }),
         headers: {
           "Content-Type": "application/json",
         },
       });
-      const json = await res.json();
+      const json = await resp.json();
 
-      if (!res.ok) {
+      if (!resp.ok) {
         setIsLoading(false);
         setError(json.message);
       }
 
-      if (res.ok) {
+      if (resp.ok) {
         setIsLoading(false);
         setSuccess(true);
       }
@@ -41,7 +41,7 @@ const useAgencySignup = () => {
     }
   };
 
-  return { isLoading, error, success, signup };
+  return { isLoading, error, success, signup }; // returning states & fn
 };
 
 export default useAgencySignup;

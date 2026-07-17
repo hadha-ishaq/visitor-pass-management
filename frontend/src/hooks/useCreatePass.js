@@ -15,7 +15,7 @@ const useCreatePass = () => {
     try {
       setIsLoading(true);
 
-      const res = await fetch("/api/passes", {
+      const passResponse = await fetch("/api/passes", {
         method: "POST",
         body: JSON.stringify({
           agencyId: user.agency._id,
@@ -29,14 +29,14 @@ const useCreatePass = () => {
           "authorization": `Bearer ${user.token}`
         },
       });
-      const json = await res.json();
+      const json = await passResponse.json();
 
-      if (!res.ok) {
+      if (!passResponse.ok) {
         setIsLoading(false);
         setError(json.message);
       }
 
-      if (res.ok) {
+      if (passResponse.ok) {
         setIsLoading(false);
         setSuccess(true);
       }

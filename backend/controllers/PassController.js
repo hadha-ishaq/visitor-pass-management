@@ -3,42 +3,46 @@ const Pass = require("../models/Pass");
 const Agency = require("../models/Agency");
 const User = require("../models/User");
 const validator = require("validator");
+const generatePdfBadge = require("../utils/generatePdfBadge");
+const sendPassEmail = require("../utils/sendPassEmail");
 
-const sendPassEmail = async (pass) => {
-  const data = {
-    service_id: process.env.EMAILJS_SERVICE_ID,
-    template_id: process.env.EMAILJS_TEMPLATE_ID,
-    user_id: process.env.EMAILJS_PUBLIC_KEY,
-    template_params: {
-      visitor_name: pass.visitorName,
-      email: pass.visitorEmail,
-      agency_name: pass.agencyId?.name,
-      pass_code: pass.passCode,
-      scheduled_checkin: new Date(pass.scheduledCheckin).toLocaleString(),
-      host_email: pass.hostId?.email,
-      pass_link: `http://localhost:5173/pass/${pass.passCode}`,
-    },
-  };
+/* SendMail Funcction */
+// const sendPassEmail = async (pass) => {
+//   const data = {
+//     service_id: process.env.EMAILJS_SERVICE_ID,
+//     template_id: process.env.EMAILJS_TEMPLATE_ID,
+//     user_id: process.env.EMAILJS_PUBLIC_KEY,
+//     template_params: {
+//       visitor_name: pass.visitorName,
+//       email: pass.visitorEmail,
+//       agency_name: pass.agencyId?.name,
+//       pass_code: pass.passCode,
+//       scheduled_checkin: new Date(pass.scheduledCheckin).toLocaleString(),
+//       host_email: pass.hostId?.email,
+//       pass_link: `http://localhost:5173/pass/${pass.passCode}`,
+//     },
+//   };
 
-  try {
-    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
+//   try {
+//     const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json",
+//       },
+//       body: JSON.stringify(data),
+//     });
 
-    // EmailJS returns plain text, not JSON
-    const text = await res.text();
-    console.log(data);
-    console.log("EmailJS response:", text);
-  } catch (err) {
-    console.error("EmailJS error:", err.message);
-  }
-};
+//     // EmailJS returns plain text, not JSON
+//     const text = await res.text();
+//     console.log(data);
+//     console.log("EmailJS response:", text);
+//   } catch (err) {
+//     console.error("EmailJS error:", err.message);
+//   }
+// };
 
 // get all passes
+
 exports.getAllPasses = async (req, res) => {
   try {
     const agencyId = req.user.agencyId;
@@ -171,7 +175,9 @@ exports.createPass = async (req, res) => {
     const populatedPass = await Pass.findById(response._id)
       .populate("agencyId")
       .populate("hostId");
-    await sendPassEmail(populatedPass);
+    const pdfPath = await generatePdfBadge(populatedPass);
+    await sendPassEmail(populatedPass, pdfPath);
+
     res.status(201).json({
       sucess: true,
       data: response,
@@ -205,9 +211,6 @@ exports.getPass = async (req, res) => {
 exports.updatePassStatus = async (req, res) => {
   const { id, type } = req.params;
   const agencyId = req.user.agencyId;
-  // if (!mongoose.Types.ObjectId.isValid(id)) {
-  //   return res.status(400).json({ success: false, message: "Inavalid id" });
-  // }
 
   const allowedTypes = ["checkin", "checkout"];
 

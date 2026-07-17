@@ -11,6 +11,7 @@ const userRouter = require("./routes/userRoutes");
 const agencyRouter = require("./routes/agencyRoutes");
 const passRouter = require("./routes/passRoutes");
 const dashboardRouter = require("./routes/dashboardRoutes");
+const appointmentRouter = require("./routes/appointmentRoutes");
 
 app.use(express.json());
 app.use((req, res, next) => {
@@ -21,6 +22,7 @@ app.use((req, res, next) => {
 app.use("/api/users", userRouter);
 app.use("/api/agencies", agencyRouter);
 app.use("/api/passes", passRouter);
+app.use("/api/appointments", appointmentRouter);
 app.use("/api/dashboard", dashboardRouter);
 
 const PORT = process.env.PORT;

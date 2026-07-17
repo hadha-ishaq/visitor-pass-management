@@ -5,6 +5,7 @@ import LoginForm from "./LoginForm";
 import AgencySignupForm from "./AgencySignupForm";
 import CheckinForm from "./CheckinForm";
 import CheckoutForm from "./CheckoutForm";
+import AddVisitorForm from "./AddVisitorForm";
 
 export {
   CreatePassForm,
@@ -14,4 +15,5 @@ export {
   AgencySignupForm,
   CheckinForm,
   CheckoutForm,
+  AddVisitorForm,
 };

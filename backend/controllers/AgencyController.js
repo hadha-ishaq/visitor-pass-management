@@ -51,14 +51,6 @@ exports.createAgency = async (req, res) => {
     });
   }
 
-  //   const nameExists = await Agency.findOne({ name });
-  //   if (nameExists) {
-  //     return res.status(400).json({
-  //       success: false,
-  //       message: "An agency with the same name already exists",
-  //     });
-  //   }
-
   if (!validator.isEmail(email)) {
     return res.status(400).json({
       success: false,
